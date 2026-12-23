@@ -120,7 +120,8 @@ EOF
   fi
 
   systemctl daemon-reload
-  systemctl enable --now tunnel-server
+  systemctl enable tunnel-server
+  systemctl restart tunnel-server
   ok "服务端已启动"
   echo
   echo "  控制端口:     $PORT"
@@ -146,7 +147,8 @@ RestartSec=3
 WantedBy=multi-user.target
 EOF
   systemctl daemon-reload
-  systemctl enable --now tunnel-client
+  systemctl enable tunnel-client
+  systemctl restart tunnel-client
   ok "客户端已启动并注册隧道: $TUNNELS"
   echo "  查看日志: journalctl -u tunnel-client -f"
 fi
